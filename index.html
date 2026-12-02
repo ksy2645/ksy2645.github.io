@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="C++ UI Builder, SlimeVR 센서 보정 연구와 오픈소스 기여를 소개하는 게임 클라이언트 포트폴리오.">
+  <meta name="theme-color" content="#11251f">
+  <title>ksy2645 · 게임 클라이언트 포트폴리오</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="media.js" defer></script>
+  <script src="portfolio.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">K</span>ksy2645</a>
+      <nav aria-label="포트폴리오">
+        <a href="#ui-builder">UI Builder</a>
+        <a href="#slimevr">SlimeVR</a>
+        <a href="#practice">학습 프로젝트</a>
+      </nav>
+      <a class="profile" href="https://github.com/ksy2645">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="portfolio-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="overline">GAME CLIENT PORTFOLIO</p>
+          <h1 id="portfolio-title">게임 클라이언트<br><span>프로그래머</span></h1>
+          <p class="hero-description">C++로 UI 편집 도구를 만들고, 사용자 입력이 화면과 저장 데이터에 반영되는 과정을 설계했습니다.</p>
+          <a class="button" href="#ui-builder">UI Builder 살펴보기</a>
+        </div>
+        <figure class="hero-figure">
+          <div class="window-title"><span class="window-mark" aria-hidden="true"></span><span>UI Builder</span><span class="window-meta">C++ / SDL3 / Dear ImGui</span></div>
+          <a class="screenshot" href="assets/ui-builder.png" data-image-preview aria-label="UI Builder 실행 화면 확대">
+            <img src="assets/ui-builder.png" width="1280" height="720" alt="인벤토리 UI를 편집 중인 실제 화면. 왼쪽 Hierarchy, 가운데 Preview, 오른쪽 Inspector가 표시됩니다.">
+            <span class="zoom-label">화면 확대</span>
+          </a>
+          <figcaption><span>실제 편집 화면</span><span>Hierarchy · Preview · Inspector</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="shell page-content">
+      <section id="ui-builder" class="project" aria-labelledby="ui-title">
+        <div class="project-heading">
+          <div><p class="section-label">대표 프로젝트</p><h2 id="ui-title">C++ UI Builder</h2></div>
+          <ul class="stack" aria-label="사용 기술"><li>C++17</li><li>SDL3</li><li>Dear ImGui</li><li>CMake</li></ul>
+        </div>
+        <p class="project-intro">게임 UI의 계층과 속성을 편집하고, 실행 객체로 변환해 미리 보는 데스크톱 도구입니다. UI 문서 입출력, Runtime 빌드, 패널 간 선택 동기화, 편집 명령과 Undo / Redo를 구현했습니다.</p>
+
+        <figure class="media-slot media-wide" data-media="overview" data-kind="video">
+          <div class="media-placeholder"><span class="media-format">MP4</span><div><strong>전체 시연 영상</strong><span class="media-status">추가 예정</span></div></div>
+          <figcaption>문서 생성부터 요소 편집, Undo / Redo, 저장과 재열기까지</figcaption>
+        </figure>
+
+        <article class="case" aria-labelledby="undo-title">
+          <div class="case-body">
+            <h3 id="undo-title">한 번의 리사이즈를<br>한 번의 Undo로 복원</h3>
+            <p>좌상단을 드래그하면 요소의 위치와 크기가 함께 바뀝니다. 두 속성을 각각 기록했을 때는 한 번의 조작을 되돌리기 위해 Undo가 두 번 필요했습니다.</p>
+            <p>마우스 좌표를 부모 기준으로 변환한 뒤 반대편 경계를 고정해 새 사각형을 계산했습니다. 드래그 중에는 임시 테두리를 표시하고, 마우스를 놓으면 위치와 크기를 <code>SetElementResizeCommand</code> 하나로 기록합니다.</p>
+            <details class="source"><summary>리사이즈 명령 코드</summary><pre><code>bool SetElementResizeCommand::Execute(UIDocument &amp;document)
+{
+    return document.SetElementResize(mElementID, mNewPosition, mNewSize);
+}
+
+bool SetElementResizeCommand::Undo(UIDocument &amp;document)
+{
+    return document.SetElementResize(mElementID, mOldPosition, mOldSize);
+}</code></pre></details>
+          </div>
+          <div class="case-evidence">
+            <table class="evidence"><caption>인벤토리 버튼 조작 후 Inspector에서 확인한 값</caption>
+              <thead><tr><th scope="col">상태</th><th scope="col">부모 기준 위치</th><th scope="col">크기</th></tr></thead>
+              <tbody><tr><th scope="row">리사이즈 전</th><td>(36, 78)</td><td>(210, 44)</td></tr><tr><th scope="row">리사이즈 후</th><td>(26, 68)</td><td>(220, 54)</td></tr><tr class="result-row"><th scope="row">Undo 1회 후</th><td>(36, 78)</td><td>(210, 44)</td></tr></tbody>
+            </table>
+            <figure class="media-slot" data-media="resize" data-kind="image">
+              <div class="media-placeholder"><span class="media-format">GIF</span><div><strong>리사이즈와 Undo</strong><span class="media-status">추가 예정</span></div></div>
+              <figcaption>좌상단을 드래그한 뒤 Undo 한 번으로 위치와 크기 복원</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="case" aria-labelledby="selection-title">
+          <div class="case-body">
+            <h3 id="selection-title">Preview가 갱신되어도<br>선택 유지</h3>
+            <p>편집 원본은 <code>UIDocument</code>에, 화면에 표시할 실행 객체는 <code>UISystem</code>에 보관합니다. 편집 후 Preview를 갱신하면 <code>UIRuntimeBuilder</code>가 Runtime 트리와 문서 ID 매핑을 다시 만듭니다.</p>
+            <p>Hierarchy, Inspector, Preview는 문서 ID를 선택 기준으로 공유합니다. Inspector가 문서를 수정하면 Preview는 같은 문서 ID에 대응하는 새 Runtime 객체에 선택 테두리를 표시합니다.</p>
+          </div>
+          <div class="case-evidence">
+            <div class="flow-card">
+              <p class="evidence-label">문서 변경에서 Preview 갱신까지</p>
+              <ol class="flow" aria-label="편집 처리 순서"><li>편집 Command</li><li>UIDocument</li><li>Runtime 빌드</li><li>ID 매핑</li></ol>
+              <p>문서 ID로 새 Runtime 객체를 다시 찾습니다.</p>
+            </div>
+            <figure class="media-slot" data-media="selection" data-kind="image">
+              <div class="media-placeholder"><span class="media-format">GIF</span><div><strong>선택과 속성 동기화</strong><span class="media-status">추가 예정</span></div></div>
+              <figcaption>Preview에서 선택한 요소를 Inspector에서 수정하고 화면 갱신 확인</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="case" aria-labelledby="drop-title">
+          <div class="case-body">
+            <h3 id="drop-title">Hierarchy의 삽입 위치 안내</h3>
+            <p>행 위에서만 마우스 호버를 판정하던 초기 구현에서는 행 사이 여백이 드롭 대상으로 잡히지 않았습니다. 펼쳐진 부모의 뒤로 옮기는 경우에는 하위 트리가 끝나는 위치를 알려줄 필요도 있었습니다.</p>
+            <p>표시된 행의 좌표와 하위 트리의 끝 위치를 모아 드롭 후보를 계산합니다. 표시와 실제 이동에 같은 후보를 사용하고, 트리 순회가 끝난 뒤 이동 명령을 적용합니다. 형제 순서 변경과 부모 변경 후 Undo를 실제 편집기에서 확인했습니다.</p>
+          </div>
+          <div class="case-evidence">
+            <dl class="drop-rules">
+              <div><dt>행 사이 여백</dt><dd>다음 행 앞 삽입선을 표시</dd></div>
+              <div><dt>행 중앙</dt><dd>자식으로 옮길 부모 행에 테두리 표시</dd></div>
+              <div><dt>펼쳐진 부모 뒤</dt><dd>하위 트리가 끝나는 위치에 삽입선 표시</dd></div>
+            </dl>
+            <figure class="media-slot" data-media="hierarchy" data-kind="image">
+              <div class="media-placeholder"><span class="media-format">GIF</span><div><strong>Hierarchy 삽입 안내</strong><span class="media-status">추가 예정</span></div></div>
+              <figcaption>행 사이에 삽입선이 나타나고 드롭 후 형제 순서가 바뀌는 모습</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="case save-case" aria-labelledby="save-title">
+          <div class="case-body">
+            <h3 id="save-title">Undo와 저장 지점 관리</h3>
+            <p>명령마다 실행 전후의 State ID를 보관하고, 현재 ID와 마지막으로 저장한 ID를 비교해 미저장 상태를 판단했습니다. Undo한 위치에서 새 편집을 시작하면 새 ID를 발급해 저장 지점과 새 분기를 구별합니다.</p>
+            <p>Save As는 파일 쓰기가 성공한 뒤 현재 경로와 저장 지점을 갱신합니다. 한글 경로에서 Save As 후 일반 Save와 재열기를 확인했고, 저장 실패 시 기존 경로와 미저장 상태가 유지되는지도 회귀 테스트로 검증했습니다.</p>
+          </div>
+          <div class="case-evidence">
+            <dl class="drop-rules">
+              <div><dt>저장</dt><dd>현재 ID를 저장 지점으로 기록</dd></div>
+              <div><dt>Undo</dt><dd>저장 지점으로 돌아오면 미저장 표시 해제</dd></div>
+              <div><dt>새 편집</dt><dd>새 ID 발급과 함께 미저장 상태로 전환</dd></div>
+            </dl>
+            <details class="source"><summary>Save As 성공 처리 코드</summary><pre><code>if (false == documentLoader.SaveToFile(filePath, mDocument))
+{
+    return false;
+}
+
+mDocument.SetFilePath(filePath);
+mSavedStateID = mCurrentStateID;
+return true;</code></pre></details>
+          </div>
+        </article>
+      </section>
+
+      <section id="slimevr" class="project" aria-labelledby="slime-title">
+        <div class="project-heading"><div><p class="section-label">오픈소스 기여와 실험</p><h2 id="slime-title">SlimeVR</h2></div><a class="inline-link" href="https://github.com/ksy2645/SlimeVR-Tracker-ESP/tree/narelr-usercustom-accelcallab">가속도 보정 브랜치</a></div>
+        <p class="project-intro">SlimeVR 펌웨어를 포크해 자력계 연동을 확장하고, 가속도 보정에 필요한 샘플 수집·검증·적용 경로를 구현했습니다.</p>
+        <div class="research-grid">
+          <div class="research-copy">
+            <h3>6면 밖의 자세까지 보정 결과 비교</h3>
+            <p>과거 공식 펌웨어의 6면 수집 방식과 여러 방향에서 샘플을 얻는 Full-Matrix 방식을 비교했습니다. 기존 Magneto 피팅에 자이로 기반 정지 검사와 자세 간 최소 각도 조건을 연결했습니다. 한 자세의 샘플은 가중 대표값으로 묶고, 검증이 실패하면 다음 자세에 섞이지 않도록 수집 상태를 초기화했습니다.</p>
+            <p>기존 보정 결과가 가장 좋지 않았던 LR 무선 트래커 1대에서 각 방식으로 5회씩 보정했습니다. 수치는 기준 중력 9.80665 m/s²에 대한 가속도 크기의 절대 상대 오차를 회차별로 평균한 뒤 다시 평균한 값입니다.</p>
+          </div>
+          <div class="case-evidence">
+            <table class="evidence research-table"><caption>정적 자세별 평균 크기 오차 (%)</caption>
+              <thead><tr><th scope="col">자세</th><th scope="col">Legacy<br>전 → 후</th><th scope="col">Full-Matrix<br>전 → 후</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">전체</th><td>0.703 → 1.179</td><td>0.765 → 0.375</td></tr>
+                <tr><th scope="row">6면</th><td>0.650 → 0.388</td><td>0.717 → 0.377</td></tr>
+                <tr class="result-row"><th scope="row">6면 외</th><td>0.732 → 1.419</td><td>0.772 → 0.374</td></tr>
+              </tbody>
+            </table>
+            <p class="table-note">6면 외 자세에서 Legacy의 오차는 커졌고 Full-Matrix의 오차는 줄었습니다. 일부 Full-Matrix 회차는 평가 입력을 공유합니다. 중력 방향의 정확도는 별도의 각도 기준으로 평가해야 합니다.</p>
+          </div>
+        </div>
+        <aside class="pr" aria-labelledby="pr-title">
+          <div><p class="section-label">원본 프로젝트에 병합</p><h3 id="pr-title">자력계 샘플링 간격 전달 오류 수정</h3><p><code>SensorFusion</code> 초기화에 온도 샘플링 간격이 전달되던 경로를 찾아, <code>getMagTimestep()</code>에서 자력계 값을 읽도록 수정했습니다.</p></div>
+          <a class="button outline" href="https://github.com/SlimeVR/SlimeVR-Tracker-ESP/pull/514">PR #514 보기</a>
+        </aside>
+      </section>
+
+      <section id="practice" class="project" aria-labelledby="practice-title">
+        <div class="project-heading"><div><p class="section-label">학습 프로젝트</p><h2 id="practice-title">Unreal Engine과 C++</h2></div></div>
+        <div class="practice-grid">
+          <article><h3>UMGVault</h3><p>Primary Data Asset으로 아이템 정의를 관리하고, 소프트 레퍼런스로 에셋을 비동기 로드하는 UI 구조를 실습했습니다. DataTable에서 아이템 에셋을 생성하는 에디터 도구도 구현했습니다.</p></article>
+          <article><h3>C++ 게임 시스템</h3><p>인벤토리 로드에서 임시 슬롯을 검증한 후 기존 데이터를 교체했습니다. 전투 시뮬레이션은 공격 이벤트 수집, 데미지 적용, 사망 객체 제거의 순서로 나눴습니다.</p></article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="shell footer-inner"><span>ksy2645 · 게임 클라이언트 포트폴리오</span><a href="https://github.com/ksy2645">GitHub 프로필</a></div></footer>
+
+  <dialog id="image-dialog" aria-labelledby="image-dialog-title">
+    <div class="dialog-head"><h2 id="image-dialog-title">UI Builder 실행 화면</h2><form method="dialog"><button class="dialog-close" type="submit">닫기</button></form></div>
+    <img src="assets/ui-builder.png" width="1280" height="720" alt="Hierarchy, Preview, Inspector에서 인벤토리 UI를 편집하는 실제 UI Builder 화면">
+  </dialog>
+</body>
+</html>
