@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="C++ UI Builder, SlimeVR 센서 보정 연구와 오픈소스 기여를 소개하는 게임 클라이언트 포트폴리오.">
+  <meta name="description" content="C++, SDL3, Dear ImGui, 임베디드 펌웨어, Unreal Engine을 활용한 구현 사례와 오픈소스 기여.">
   <meta name="theme-color" content="#11251f">
-  <title>ksy2645 · 게임 클라이언트 포트폴리오</title>
+  <title>ksy2645 · 기술 포트폴리오</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <script src="media.js" defer></script>
@@ -17,9 +17,8 @@
     <div class="shell topbar-inner">
       <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">K</span>ksy2645</a>
       <nav aria-label="포트폴리오">
-        <a href="#ui-builder">UI Builder</a>
-        <a href="#slimevr">SlimeVR</a>
-        <a href="#practice">학습 프로젝트</a>
+        <a href="#technologies">기술 스택</a>
+        <a href="#projects">프로젝트</a>
       </nav>
       <a class="profile" href="https://github.com/ksy2645">GitHub</a>
     </div>
@@ -29,29 +28,45 @@
     <section class="hero" aria-labelledby="portfolio-title">
       <div class="shell hero-grid">
         <div class="hero-copy">
-          <p class="overline">GAME CLIENT PORTFOLIO</p>
-          <h1 id="portfolio-title">게임 클라이언트<br><span>프로그래머</span></h1>
-          <p class="hero-description">C++로 UI 편집 도구를 만들고, 사용자 입력이 화면과 저장 데이터에 반영되는 과정을 설계했습니다.</p>
-          <a class="button" href="#ui-builder">UI Builder 살펴보기</a>
+          <h1 id="portfolio-title">기술 포트폴리오</h1>
+          <p class="hero-description">C++로 구현한 데스크톱 UI 편집 도구, 임베디드 펌웨어의 센서 보정 실험, Unreal Engine의 데이터 기반 UI를 소개합니다.</p>
         </div>
-        <figure class="hero-figure">
-          <div class="window-title"><span class="window-mark" aria-hidden="true"></span><span>UI Builder</span><span class="window-meta">C++ / SDL3 / Dear ImGui</span></div>
-          <a class="screenshot" href="assets/ui-builder.png" data-image-preview aria-label="UI Builder 실행 화면 확대">
-            <img src="assets/ui-builder.png" width="1280" height="720" alt="인벤토리 UI를 편집 중인 실제 화면. 왼쪽 Hierarchy, 가운데 Preview, 오른쪽 Inspector가 표시됩니다.">
-            <span class="zoom-label">화면 확대</span>
-          </a>
-          <figcaption><span>실제 편집 화면</span><span>Hierarchy · Preview · Inspector</span></figcaption>
-        </figure>
+        <section id="technologies" class="technology-panel" aria-labelledby="technology-title">
+          <h2 id="technology-title">기술 스택</h2>
+          <dl>
+            <div><dt>언어·빌드</dt><dd>C++17 · Python · CMake</dd></div>
+            <div><dt>데스크톱 UI</dt><dd>SDL3 · Dear ImGui</dd></div>
+            <div><dt>펌웨어·센서</dt><dd>SlimeVR · VQF · Magneto</dd></div>
+            <div><dt>엔진·에셋</dt><dd>Unreal Engine · UMG · Primary Data Asset</dd></div>
+          </dl>
+        </section>
       </div>
     </section>
 
     <div class="shell page-content">
+      <nav id="projects" class="project-index" aria-labelledby="projects-title">
+        <h2 id="projects-title">프로젝트</h2>
+        <ul>
+          <li><a href="#ui-builder"><strong>C++ UI Builder</strong><span>UI 편집 도구와 명령 이력</span></a></li>
+          <li><a href="#slimevr"><strong>SlimeVR</strong><span>센서 보정 실험과 오픈소스 기여</span></a></li>
+          <li><a href="#practice"><strong>Unreal Engine과 C++</strong><span>데이터 기반 UI와 시스템 구현</span></a></li>
+        </ul>
+      </nav>
+
       <section id="ui-builder" class="project" aria-labelledby="ui-title">
         <div class="project-heading">
-          <div><p class="section-label">대표 프로젝트</p><h2 id="ui-title">C++ UI Builder</h2></div>
+          <h2 id="ui-title">C++ UI Builder</h2>
           <ul class="stack" aria-label="사용 기술"><li>C++17</li><li>SDL3</li><li>Dear ImGui</li><li>CMake</li></ul>
         </div>
         <p class="project-intro">게임 UI의 계층과 속성을 편집하고, 실행 객체로 변환해 미리 보는 데스크톱 도구입니다. UI 문서 입출력, Runtime 빌드, 패널 간 선택 동기화, 편집 명령과 Undo / Redo를 구현했습니다.</p>
+
+        <figure class="project-figure">
+          <a class="screenshot" href="assets/ui-builder.png" data-image-preview aria-label="UI Builder 실행 화면 확대">
+            <img src="assets/ui-builder.png" width="1280" height="720" alt="인벤토리 UI를 편집 중인 실제 화면. 왼쪽 Hierarchy, 가운데 Preview, 오른쪽 Inspector가 표시됩니다.">
+            <span class="zoom-label">화면 확대</span>
+          </a>
+          <figcaption>UI Builder 실행 화면</figcaption>
+        </figure>
 
         <figure class="media-slot media-wide" data-media="overview" data-kind="video">
           <div class="media-placeholder"><span class="media-format">MP4</span><div><strong>전체 시연 영상</strong><span class="media-status">추가 예정</span></div></div>
@@ -148,8 +163,8 @@ return true;</code></pre></details>
       </section>
 
       <section id="slimevr" class="project" aria-labelledby="slime-title">
-        <div class="project-heading"><div><p class="section-label">오픈소스 기여와 실험</p><h2 id="slime-title">SlimeVR</h2></div><a class="inline-link" href="https://github.com/ksy2645/SlimeVR-Tracker-ESP/tree/narelr-usercustom-accelcallab">가속도 보정 브랜치</a></div>
-        <p class="project-intro">SlimeVR 펌웨어를 포크해 자력계 연동을 확장하고, 가속도 보정에 필요한 샘플 수집·검증·적용 경로를 구현했습니다.</p>
+        <div class="project-heading"><h2 id="slime-title">SlimeVR</h2><ul class="stack" aria-label="사용 기술"><li>C++</li><li>VQF</li><li>Magneto</li><li>Python</li></ul></div>
+        <p class="project-intro">SlimeVR 펌웨어를 포크해 자력계 연동을 확장하고, 가속도 보정에 필요한 샘플 수집·검증·적용 경로를 구현했습니다. <a href="https://github.com/ksy2645/SlimeVR-Tracker-ESP/tree/narelr-usercustom-accelcallab">가속도 보정 브랜치</a></p>
         <div class="research-grid">
           <div class="research-copy">
             <h3>6면 밖의 자세까지 보정 결과 비교</h3>
@@ -175,7 +190,7 @@ return true;</code></pre></details>
       </section>
 
       <section id="practice" class="project" aria-labelledby="practice-title">
-        <div class="project-heading"><div><p class="section-label">학습 프로젝트</p><h2 id="practice-title">Unreal Engine과 C++</h2></div></div>
+        <div class="project-heading"><h2 id="practice-title">Unreal Engine과 C++</h2><ul class="stack" aria-label="사용 기술"><li>Unreal Engine</li><li>UMG</li><li>C++</li></ul></div>
         <div class="practice-grid">
           <article><h3>UMGVault</h3><p>Primary Data Asset으로 아이템 정의를 관리하고, 소프트 레퍼런스로 에셋을 비동기 로드하는 UI 구조를 실습했습니다. DataTable에서 아이템 에셋을 생성하는 에디터 도구도 구현했습니다.</p></article>
           <article><h3>C++ 게임 시스템</h3><p>인벤토리 로드에서 임시 슬롯을 검증한 후 기존 데이터를 교체했습니다. 전투 시뮬레이션은 공격 이벤트 수집, 데미지 적용, 사망 객체 제거의 순서로 나눴습니다.</p></article>
@@ -184,7 +199,7 @@ return true;</code></pre></details>
     </div>
   </main>
 
-  <footer class="footer"><div class="shell footer-inner"><span>ksy2645 · 게임 클라이언트 포트폴리오</span><a href="https://github.com/ksy2645">GitHub 프로필</a></div></footer>
+  <footer class="footer"><div class="shell footer-inner"><span>ksy2645 · 기술 포트폴리오</span><a href="https://github.com/ksy2645">GitHub 프로필</a></div></footer>
 
   <dialog id="image-dialog" aria-labelledby="image-dialog-title">
     <div class="dialog-head"><h2 id="image-dialog-title">UI Builder 실행 화면</h2><form method="dialog"><button class="dialog-close" type="submit">닫기</button></form></div>

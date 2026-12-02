@@ -42,24 +42,35 @@ section[id] { scroll-margin-top: 1.8rem; }
 
 .hero { position: relative; overflow: hidden; color: #f5f7f1; background: var(--forest); }
 .hero::before { position: absolute; inset: 0; content: ""; pointer-events: none; background: radial-gradient(ellipse at 84% 35%, #2a4535, transparent 62%); }
-.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(1.8rem, 5vw, 5rem); align-items: center; padding-block: clamp(3.6rem, 8vw, 7.5rem); }
-.overline { color: var(--lime); font: 600 .84rem var(--mono); letter-spacing: .13em; }
-.hero h1 { margin-top: 1rem; font-size: clamp(2.7rem, 4.3vw, 4.25rem); font-weight: 800; line-height: 1.14; letter-spacing: -.075em; }
-.hero h1 span { color: var(--lime); }
-.hero-description { margin: 1.45rem 0 1.55rem; max-width: 34ch; color: #d9e4d8; font-size: clamp(1.02rem, 1.5vw, 1.18rem); word-break: keep-all; }
+.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.8rem, 5vw, 5rem); align-items: center; padding-block: clamp(2.8rem, 6vw, 5.75rem); }
+.hero h1 { font-size: clamp(2.7rem, 4.3vw, 4.25rem); font-weight: 800; line-height: 1.14; letter-spacing: -.065em; }
+.hero-description { margin-top: 1.15rem; max-width: 39ch; color: #d9e4d8; font-size: clamp(1.02rem, 1.5vw, 1.18rem); word-break: keep-all; }
+.technology-panel { border: 1px solid #567063; border-radius: 10px; background: #172e25; padding: clamp(1rem, 2.8vw, 2rem); }
+.technology-panel h2 { color: var(--lime); font-size: 1.16rem; }
+.technology-panel dl { margin: .75rem 0 0; }
+.technology-panel dl div { display: grid; grid-template-columns: minmax(6.5rem, .35fr) minmax(0, 1fr); gap: .35rem 1rem; padding-block: .55rem; }
+.technology-panel dl div + div { border-top: 1px solid #567063; }
+.technology-panel dt { color: #c9d8cc; font-size: .9rem; }
+.technology-panel dd { margin: 0; font: 600 .92rem/1.55 var(--mono); }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; gap: .4rem; padding: .62rem 1.15rem; background: var(--lime); color: var(--forest); border: 1px solid transparent; border-radius: 7px; text-decoration: none; font-weight: 800; font-size: .93rem; transition: background-color .16s, border-color .16s; }
 .button:hover { background: #e0fbb7; }
-.hero-figure { overflow: hidden; min-width: 0; background: #172e25; border: 1px solid #567063; border-radius: 12px; box-shadow: 0 18px 45px #07130f70; }
-.window-title { display: flex; align-items: center; gap: .65rem; min-height: 45px; padding: .5rem .9rem; font-size: .91rem; font-weight: 700; }
-.window-meta { margin-left: auto; color: #c9d8cc; font: .8rem var(--mono); }
-.window-mark { width: .7rem; height: .7rem; border: 1px solid var(--lime); border-radius: 2px; }
+.project-figure { max-width: 800px; overflow: hidden; margin: 1.5rem 0 0; background: var(--forest); border: 1px solid var(--line); border-radius: 8px; }
 .screenshot { position: relative; display: block; }
 .screenshot img { width: 100%; }
 .screenshot:focus-visible { outline-offset: -4px; }
 .zoom-label { position: absolute; right: .65rem; bottom: .65rem; padding: .32rem .58rem; color: #f5f7f1; border: 1px solid #789185; border-radius: 4px; background: var(--forest); font-size: .84rem; }
-.hero-figure figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .15rem 1rem; padding: .5rem .9rem; color: #d3e0d4; font-size: .85rem; }
+.project-figure figcaption { padding: .5rem .9rem; color: #d3e0d4; font-size: .85rem; }
 
 .page-content { padding-block: clamp(3rem, 7vw, 6rem); }
+.project-index { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); scroll-margin-top: 1.8rem; }
+.project-index h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); }
+.project-index ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.15rem 0 0; padding: 0; list-style: none; }
+.project-index a { display: flex; flex-direction: column; justify-content: center; gap: .25rem; height: 100%; padding: 1rem 1.15rem; background: var(--white); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
+.project-index a:hover { border-color: #697f6f; background: var(--soft); }
+.project-index a:hover strong { text-decoration: underline; }
+.project-index strong { font-size: 1.12rem; }
+.project-index span { color: var(--muted); font-size: .9rem; }
+.project { border-top: 2px solid var(--forest); padding-top: 2rem; }
 .project + .project { margin-top: clamp(3.4rem, 6vw, 6rem); }
 .project-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .9rem 1.5rem; margin-bottom: 1rem; }
 .section-label { color: #365d45; font-size: .87rem; font-weight: 800; letter-spacing: .075em; }
@@ -108,8 +119,6 @@ p code { padding: .13em .3em; background: var(--soft); border-radius: 4px; color
 .slot-content { width: 100%; border-radius: 5px; }
 .slot-content:is(video) { background: var(--forest); }
 
-#slimevr, #practice { border-top: 2px solid var(--forest); padding-top: 2rem; }
-.inline-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 750; }
 .research-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .98fr); gap: clamp(1.5rem, 5vw, 4.7rem); margin-top: 1.75rem; }
 .table-note { margin-top: .6rem; color: var(--muted); font-size: .89rem; }
 .pr { display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: clamp(1rem, 2.6vw, 2rem); margin-top: 1.6rem; }
@@ -142,10 +151,10 @@ dialog img { max-width: 100%; width: 100%; }
   .topbar nav { grid-row: 2; grid-column: 1 / -1; gap: .6rem 1.05rem; flex-wrap: wrap; }
   .brand { min-height: 44px; }
   .hero-grid { padding-block: 2.8rem; }
-  .case, .research-grid, .practice-grid { grid-template-columns: minmax(0,1fr); }
+  .project-index ul, .case, .research-grid, .practice-grid { grid-template-columns: minmax(0, 1fr); }
+  .technology-panel dl div { grid-template-columns: minmax(5.25rem, .35fr) minmax(0, 1fr); }
   .pr { flex-direction: column; align-items: flex-start; }
   .evidence th, .evidence td { padding-inline: .42rem; font-size: .84rem; }
-  .window-meta { font-size: .73rem; }
   .zoom-label { bottom: .35rem; right: .35rem; }
 }
 @media (prefers-reduced-motion: reduce) {
