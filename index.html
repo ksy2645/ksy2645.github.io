@@ -83,6 +83,9 @@
               <p class="evidence-label">Preview 갱신 경로</p>
               <ol class="flow" aria-label="Preview 갱신 순서"><li>UIDocument</li><li>UIRuntimeBuilder</li><li>UISystem</li></ol>
             </div>
+            <details class="source"><summary>문서 ID로 Runtime 객체 조회</summary><pre><code>const UIElementID selectedRuntimeID =
+    editorSession.GetElementIDByDocumentID(editorSession.GetSelectedElementID());
+const UIElement *selected = uisystem.FindUIElementByID(selectedRuntimeID);</code></pre></details>
             <figure class="media-slot" data-media="selection" data-kind="image">
               <div class="media-placeholder"><span class="media-format">GIF</span><div><strong>선택과 속성 동기화</strong><span class="media-status">추가 예정</span></div></div>
               <figcaption>Inspector 속성 편집 후 Preview 갱신</figcaption>
@@ -96,9 +99,18 @@
             <p>마우스 좌표를 부모 기준으로 변환합니다. 반대편 경계를 고정하고 최소 크기를 적용해 임시 사각형을 계산한 뒤, 드래그가 끝나면 문서에 반영합니다.</p>
           </div>
           <div class="case-evidence">
-            <details class="source"><summary>부모 기준 좌표 변환 코드</summary><pre><code>const ImVec2 mouseInParent(
+            <details class="source"><summary>부모 좌표 변환과 왼쪽 경계 계산</summary><pre><code>const ImVec2 mouseInParent(
     mousePos.x - windowOrigin.x - parentWorldPosition.X,
-    mousePos.y - windowOrigin.y - parentWorldPosition.Y);</code></pre></details>
+    mousePos.y - windowOrigin.y - parentWorldPosition.Y);
+
+const float startRight = startPos.X + startSize.X;
+constexpr float minSize = 10.f;
+
+if (mResizingState.Edges &amp; ResizeLeft)
+{
+    position.X = std::min(mouseInParent.x, startRight - minSize);
+    size.X = startRight - position.X;
+}</code></pre></details>
             <figure class="media-slot" data-media="resize" data-kind="image">
               <div class="media-placeholder"><span class="media-format">GIF</span><div><strong>Preview 리사이즈</strong><span class="media-status">추가 예정</span></div></div>
               <figcaption>좌상단 드래그 시 위치와 크기 변경</figcaption>
@@ -117,6 +129,16 @@
               <div><dt>행 중앙</dt><dd>대상 행의 자식으로 이동</dd></div>
               <div><dt>펼쳐진 부모 뒤</dt><dd>하위 트리 끝에 삽입선 표시</dd></div>
             </dl>
+            <details class="source"><summary>드롭 후보로 삽입선 표시와 이동 요청</summary><pre><code>const std::optional&lt;HierarchyDropCandidate&gt; candidate =
+    FindHierarchyDropCandidate(ImGui::GetMousePos());
+if (candidate &amp;&amp; CanDropHierarchyElement(draggedID, *candidate))
+{
+    DrawHierarchyDropIndicator(*candidate);
+    if (payload-&gt;IsDelivery())
+    {
+        RequestMoveElement(draggedID, candidate-&gt;TargetID, candidate-&gt;MoveType);
+    }
+}</code></pre></details>
             <figure class="media-slot" data-media="hierarchy" data-kind="image">
               <div class="media-placeholder"><span class="media-format">GIF</span><div><strong>Hierarchy 삽입 안내</strong><span class="media-status">추가 예정</span></div></div>
               <figcaption>삽입선 표시와 형제 순서 변경</figcaption>
@@ -134,6 +156,14 @@
               <div><dt>미저장 판정</dt><dd><code>mCurrentStateID != mSavedStateID</code></dd></div>
               <div><dt>Save As</dt><dd>파일 쓰기 성공 후 경로와 저장 ID 갱신</dd></div>
             </dl>
+            <details class="source"><summary>편집 명령과 State ID 기록</summary><pre><code>EditorCommandHistory entry;
+entry.Command = std::move(command);
+entry.BeforeStateID = mCurrentStateID;
+entry.AfterStateID = mNextStateID++;
+
+mCurrentStateID = entry.AfterStateID;
+mUndoStack.push_back(std::move(entry));
+mRedoStack.clear();</code></pre></details>
           </div>
         </article>
       </section>
