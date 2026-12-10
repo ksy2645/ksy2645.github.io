@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#11251f">
   <title>ksy2645 · 기술 포트폴리오</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="media.js?v=2" defer></script>
   <script src="portfolio.js?v=2" defer></script>
 </head>
@@ -177,12 +177,47 @@ mRedoStack.clear();</code></pre></details>
 
       <section id="slimevr" class="project" aria-labelledby="slime-title">
         <div class="project-heading"><h2 id="slime-title">SlimeVR</h2><ul class="stack" aria-label="사용 기술"><li>C++</li><li>VQF</li><li>Magneto</li><li>Python</li></ul></div>
-        <p class="project-intro">SlimeVR 펌웨어를 포크해 자력계 연동을 확장하고, 가속도 보정에 필요한 샘플 수집·검증·적용 경로를 구현했습니다. <a href="https://github.com/ksy2645/SlimeVR-Tracker-ESP/tree/narelr-usercustom-accelcallab">가속도 보정 브랜치</a></p>
-        <div class="research-grid">
-          <div class="research-copy">
-            <h3>6면 밖의 자세까지 보정 결과 비교</h3>
-            <p>과거 공식 펌웨어의 6면 수집 방식과 여러 방향에서 샘플을 얻는 Full-Matrix 방식을 비교했습니다. 기존 Magneto 피팅에 자이로 기반 정지 검사와 자세 간 최소 각도 조건을 연결했습니다. 한 자세의 샘플은 가중 대표값으로 묶고, 검증이 실패하면 다음 자세에 섞이지 않도록 수집 상태를 초기화했습니다.</p>
-            <p>기존 보정 결과가 가장 좋지 않았던 LR 무선 트래커 1대에서 각 방식으로 5회씩 보정했습니다. 수치는 기준 중력 9.80665 m/s²에 대한 가속도 크기의 절대 상대 오차를 회차별로 평균한 뒤 다시 평균한 값입니다.</p>
+        <p class="project-intro">NareTracker-LR을 SlimeVR 펌웨어에 포팅하고, 자력계 처리와 가속도 보정 경로를 구현했습니다.</p>
+
+        <article class="case" aria-labelledby="slime-port-title">
+          <div class="case-body">
+            <h3 id="slime-port-title">NareTracker-LR 펌웨어 포팅</h3>
+            <p>작업 당시 SlimeVR 메인라인에 맞춰 PlatformIO 보드 설정과 IMU·배터리·LED 구성을 추가했습니다. LSM6DSR의 AUX 버스에서 읽은 자력계 샘플을 SoftFusion에 연결했습니다.</p>
+            <p><a href="https://github.com/ksy2645/SlimeVR-Tracker-ESP/commit/c5d73c82796013782df131367a93b237a1a1e8ff">보드 설정 커밋</a> · <a href="https://github.com/ksy2645/SlimeVR-Tracker-ESP/tree/narelr-usercustom-supportmagnet">자력계 연동 브랜치</a></p>
+          </div>
+          <div class="case-evidence">
+            <dl class="drop-rules">
+              <div><dt>센서 FIFO 읽기</dt><dd>6ms 폴링 조건으로 이동</dd></div>
+              <div><dt>송신용 값 갱신</dt><dd>새 융합 결과가 있는 경우 10ms 조건에서 갱신</dd></div>
+            </dl>
+            <p><a href="https://github.com/ksy2645/SlimeVR-Tracker-ESP/tree/improve/separate-bulkread-transfer">읽기·갱신 주기 분리 브랜치</a></p>
+          </div>
+        </article>
+
+        <article class="case" aria-labelledby="slime-mag-title">
+          <div class="case-body">
+            <h3 id="slime-mag-title">자력계 축 매핑과 보정</h3>
+            <p>보드별 축 순서와 부호를 설정해 자력계 입력을 IMU 좌표계에 맞췄습니다. Magneto 피팅으로 오프셋과 3×3 보정 행렬을 계산하고, 보정 후 크기 편차를 검사해 유효한 결과만 저장합니다.</p>
+            <p><a href="https://github.com/ksy2645/SlimeVR-Tracker-ESP/commit/8b8e985061c2f138d3640b1eee579ce9c14d94a0">축 매핑과 보정 구현</a> · <a href="https://github.com/ksy2645/SlimeVR-Tracker-ESP/commit/d7677b6f08685e402b1b3ed0bb70d69508e879d4">보정 품질 검사 개선</a></p>
+          </div>
+          <div class="case-evidence">
+            <dl class="drop-rules">
+              <div><dt>정적 왜곡 필터</dt><dd>보정 때 저장한 기준 크기의 허용 범위를 벗어난 샘플은 VQF 자력계 업데이트에서 제외</dd></div>
+            </dl>
+            <details class="source"><summary>자력계 샘플의 융합 입력 조건</summary><pre><code>calibrator.scaleMagSample(magData);
+const bool shouldUpdateMag = shouldUpdateMagFusion();
+if (shouldUpdateMag &amp;&amp; shouldUseMagSample(magData)) {
+    m_fusion.updateMag(magData, timeDelta);
+}</code></pre></details>
+          </div>
+        </article>
+
+        <article class="case" aria-labelledby="slime-accel-title">
+          <div class="case-body">
+            <h3 id="slime-accel-title">가속도 보정 방식 비교</h3>
+            <p>과거 공식 펌웨어의 6면 수집 방식과 여러 자세를 수집하는 Full-Matrix 방식을 비교했습니다. Full-Matrix 수집에 자이로 기반 정지 판정과 자세 간 최소 각도를 적용하고, 한 자세의 측정값을 가중 대표값으로 묶었습니다.</p>
+            <p>기존 보정 결과가 가장 좋지 않았던 LR 무선 트래커 1대에서 방식별로 5회씩 보정했습니다. 기준 중력 9.80665 m/s²에 대한 크기 오차를 회차별로 계산해 평균했습니다.</p>
+            <p><a href="https://github.com/ksy2645/SlimeVR-Tracker-ESP/tree/narelr-usercustom-accelcallab">가속도 보정 브랜치</a></p>
           </div>
           <div class="case-evidence">
             <table class="evidence research-table"><caption>정적 자세별 평균 크기 오차 (%)</caption>
@@ -193,9 +228,23 @@ mRedoStack.clear();</code></pre></details>
                 <tr class="result-row"><th scope="row">6면 외</th><td>0.732 → 1.419</td><td>0.772 → 0.374</td></tr>
               </tbody>
             </table>
-            <p class="table-note">6면 외 자세에서 Legacy의 오차는 커졌고 Full-Matrix의 오차는 줄었습니다. 일부 Full-Matrix 회차는 평가 입력을 공유합니다. 중력 방향의 정확도는 별도의 각도 기준으로 평가해야 합니다.</p>
+            <p class="table-note">각 값은 회차별 평균 절대 상대 오차의 평균입니다. 일부 Full-Matrix 회차는 평가 입력을 공유합니다.</p>
           </div>
-        </div>
+        </article>
+
+        <article class="case" aria-labelledby="slime-findings-title">
+          <div class="case-body">
+            <h3 id="slime-findings-title">가속도 보정에서 확인한 점</h3>
+            <p>교차축 항을 포함하는 회전 타원체 모델에는 충분히 다양한 방향의 샘플이 필요합니다. ST의 정식화에는 9개 미지수가 있어 최소 9개의 데이터 점이 필요합니다. <a href="https://www.st.com/resource/en/design_tip/dt0059-ellipsoid-or-sphere-fitting-for-sensor-calibration-stmicroelectronics.pdf#page=2">ST DT0059</a></p>
+          </div>
+          <div class="case-evidence">
+            <dl class="drop-rules">
+              <div><dt>평가 자세</dt><dd>이번 실험에서 Legacy는 6면에서 오차가 줄고 6면 외에서 늘었습니다. Full-Matrix는 두 영역에서 모두 줄었습니다.</dd></div>
+              <div><dt>수집 품질</dt><dd>손으로 다양한 자세를 유지할 때 흔들림과 중복 방향을 함께 관리해야 했습니다.</dd></div>
+              <div><dt>평가 지표</dt><dd>크기 오차로 정적 자세의 보정 상태를 간접 점검했습니다. VQF 기울기 보정에 쓰이는 중력 방향의 정확도는 기준 자세와의 각도 차이로 평가해야 합니다.</dd></div>
+            </dl>
+          </div>
+        </article>
         <aside class="pr" aria-labelledby="pr-title">
           <div><p class="section-label">원본 프로젝트에 병합</p><h3 id="pr-title">자력계 샘플링 간격 전달 오류 수정</h3><p><code>SensorFusion</code> 초기화에 온도 샘플링 간격이 전달되던 경로를 찾아, <code>getMagTimestep()</code>에서 자력계 값을 읽도록 수정했습니다.</p></div>
           <a class="button outline" href="https://github.com/SlimeVR/SlimeVR-Tracker-ESP/pull/514">PR #514 보기</a>
