@@ -25,6 +25,11 @@ for (const slot of document.querySelectorAll("[data-media]")) {
     media.preload = "metadata";
     media.playsInline = true;
     media.setAttribute("aria-label", title);
+
+    const disclosure = slot.closest("details");
+    disclosure?.addEventListener("toggle", () => {
+      if (!disclosure.open) media.pause();
+    });
   } else {
     media.alt = description;
     media.loading = "lazy";
