@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#11251f">
   <title>ksy2645 · 기술 포트폴리오</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script src="media.js?v=2" defer></script>
   <script src="portfolio.js" defer></script>
 </head>
@@ -201,8 +201,62 @@ mRedoStack.clear();</code></pre></details>
 
       <section id="practice" class="project" aria-labelledby="practice-title">
         <div class="project-heading"><h2 id="practice-title">Unreal Engine과 C++</h2><ul class="stack" aria-label="사용 기술"><li>Unreal Engine</li><li>UMG</li><li>C++</li></ul></div>
+        <section id="umgvault" class="umgvault" aria-labelledby="umgvault-title">
+          <h3 id="umgvault-title">UMGVault</h3>
+          <p class="project-intro">Unreal Engine 5.4에서 UMG 위젯에 기능을 연결하고, UI Material과 아이템 에셋 생성 흐름을 구현했습니다.</p>
+
+          <article class="case" aria-labelledby="umg-inventory-title">
+            <div class="case-body">
+              <h4 id="umg-inventory-title">UMG 입력과 인벤토리 상태</h4>
+              <p>아이템 추가·삭제 요청을 인벤토리 데이터에 연결했습니다. <code>TileView</code>와 선택 패널에 아이템 종류와 수량을 반영합니다.</p>
+              <figure class="project-figure">
+                <a class="screenshot" href="assets/umgvault-buttons.png" aria-label="UMGVault Buttons 화면 확대">
+                  <img src="assets/umgvault-buttons.png" width="1280" height="720" loading="lazy" alt="Flat, Outline, Gradient, Icon, Toggle 버튼을 모은 UMGVault Buttons 탭">
+                  <span class="zoom-label">화면 확대</span>
+                </a>
+                <figcaption>Buttons 탭의 UMG 위젯</figcaption>
+              </figure>
+            </div>
+            <div class="case-evidence">
+              <details class="source">
+                <summary>인벤토리 GIF 보기</summary>
+                <figure class="project-figure">
+                  <a class="screenshot" href="assets/umgvault-inventory.gif" aria-label="UMGVault 인벤토리 GIF 확대">
+                    <img src="assets/umgvault-inventory.gif" width="884" height="524" loading="lazy" alt="Iron Ore 4개를 추가한 뒤 슬롯을 선택하고 1개를 삭제해 수량이 3개로 바뀌는 과정">
+                    <span class="zoom-label">화면 확대</span>
+                  </a>
+                  <figcaption>아이템 추가, 슬롯 선택, 수량 감소</figcaption>
+                </figure>
+              </details>
+            </div>
+          </article>
+
+          <article class="case" aria-labelledby="umg-material-title">
+            <div class="case-body">
+              <h4 id="umg-material-title">UI Material과 Dissolve 마스크</h4>
+              <p>슬라이더의 Dissolve 값과 경계 폭을 Dynamic Material Instance에 전달합니다. 같은 값으로 최종 색상, Opacity Mask, <code>RetainerBox</code>의 위젯 적용 결과를 비교할 수 있습니다.</p>
+            </div>
+            <figure class="case-evidence project-figure">
+              <a class="screenshot" href="assets/umgvault-dissolve.png" aria-label="Material Lab Dissolve 화면 확대">
+                <img src="assets/umgvault-dissolve.png" width="1280" height="720" loading="lazy" alt="Dissolve Mask 화면에서 최종 색상, 흑백 Opacity Mask, 위젯 적용 결과와 조절 값을 나란히 표시">
+                <span class="zoom-label">화면 확대</span>
+              </a>
+              <figcaption>Material Lab의 Dissolve Mask</figcaption>
+            </figure>
+          </article>
+
+          <article class="case" aria-labelledby="umg-bake-title">
+            <div class="case-body">
+              <h4 id="umg-bake-title">DataTable에서 DataAsset 자동 생성</h4>
+              <p>에디터의 Bake 도구가 DataTable의 각 행을 읽어 <code>ItemId</code> 기준으로 <code>ItemDef</code>를 생성하거나 갱신합니다. 이름·아이콘·등급 등 정의 데이터를 적용하고 에셋 패키지에 저장합니다.</p>
+            </div>
+            <div class="case-evidence flow-card">
+              <p class="evidence-label">아이템 에셋 생성 경로</p>
+              <ol class="flow" aria-label="아이템 에셋 생성 순서"><li>DataTable 행</li><li>ItemBakeLibrary</li><li>ItemDef DataAsset</li></ol>
+            </div>
+          </article>
+        </section>
         <div class="practice-grid">
-          <article><h3>UMGVault</h3><p>Primary Data Asset으로 아이템 정의를 관리하고, 소프트 레퍼런스로 에셋을 비동기 로드하는 UI 구조를 실습했습니다. DataTable에서 아이템 에셋을 생성하는 에디터 도구도 구현했습니다.</p></article>
           <article><h3>C++ 게임 시스템</h3><p>인벤토리 로드에서 임시 슬롯을 검증한 후 기존 데이터를 교체했습니다. 전투 시뮬레이션은 공격 이벤트 수집, 데미지 적용, 사망 객체 제거의 순서로 나눴습니다.</p></article>
         </div>
       </section>
