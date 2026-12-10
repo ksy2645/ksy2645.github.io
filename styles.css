@@ -129,7 +129,7 @@ p code { padding: .13em .3em; background: var(--soft); border-radius: 4px; color
 .umgvault { margin-top: 1.75rem; }
 .umgvault > .project-intro { margin: .55rem 0 1.5rem; }
 .umgvault h4 { margin: 0; font-size: 1.2rem; line-height: 1.35; }
-.umgvault .case-evidence > .source, .umgvault figure.case-evidence { margin-top: 0; }
+.umgvault .case-evidence > .project-figure:first-child, .umgvault figure.case-evidence { margin-top: 0; }
 .umgvault details .project-figure { margin: 0; border: 0; border-radius: 0 0 7px 7px; }
 .practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
 .practice-grid article { padding: clamp(1rem, 2.6vw, 1.8rem); background: var(--white); border: 1px solid var(--line); border-radius: 8px; }
