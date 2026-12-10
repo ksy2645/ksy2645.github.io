@@ -257,7 +257,21 @@ mRedoStack.clear();</code></pre></details>
           </article>
         </section>
         <div class="practice-grid">
-          <article><h3>C++ 공부</h3><p>인벤토리 저장 데이터를 검증한 뒤 불러오는 과정을 실습했습니다. 전투 시뮬레이션에서는 공격 이벤트 수집, 데미지 적용, 사망 객체 제거를 단계별로 처리했습니다.</p></article>
+          <article>
+            <h3>C++ 공부</h3>
+            <p>전투 시뮬레이션에서 한 프레임의 공격 이벤트를 모아 피해를 적용하고, 사망한 캐릭터는 마지막에 제거합니다.</p>
+            <details class="source">
+              <summary>전투 업데이트 순서</summary>
+              <pre><code>UpdateCoolDown(deltaTime);
+UpdateTarget();
+UpdateMovement(deltaTime);
+std::vector&lt;DamageEvent&gt; damageEvents;
+UpdateAttackJudge(damageEvents);
+UpdateDamageApply(damageEvents);
+RemoveDeadCharacters();</code></pre>
+            </details>
+            <p><a href="https://github.com/ksy2645/CppStudy/blob/a94c6d1a9222c58c934d499d7781dc96970b5401/week03_game_math_loop/day27_week03_mini_project_battle_arena/src/BattleSimulation.cpp#L9">GitHub에서 전체 함수 보기</a></p>
+          </article>
         </div>
       </section>
     </div>
